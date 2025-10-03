@@ -1,103 +1,125 @@
+"use client";
+import { useEffect, useState } from "react";
+import About from "./components/About";
+
+import {
+  Ambulance,
+  BookPlusIcon,
+  Contact,
+  Hospital,
+  Stethoscope,
+} from "lucide-react";
+import { FaKitMedical, FaUserDoctor } from "react-icons/fa6";
+import Navbar from "./components/Navbar";
 import Image from "next/image";
-
+import Services from "./components/Services";
+import Team from "./components/Team";
+import Blog from "./components/Blog";
+import Appointment from "./components/Appointment";
+import Footer from "./components/Footer";
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [scrollY, setScrollY] = useState(0);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Calculate how much to move boxes upward based on scroll
+  const moveUp = Math.min(scrollY * 0.8, 250); // max 150px upward
+
+  return (
+    <>
+      <Navbar />
+      <section id="home" className="relative w-full mb-0">
+        {/* Hero Section */}
+        <div className="w-full h-[750px]  bg-[url('/cover.jpg')] bg-cover bg-center flex md:items-center items-start relative">
+          <div className="absolute inset-0 bg-black/30"></div>
+
+          <div className="relative z-10 flex flex-col w-full md:items-start px-5 md:px-10  mt-30 ">
+            <span className="font-bold md:space-y-2">
+              <h1 className=" text-2xl sm:text-lg md:text-5xl  text-white">
+                Trusted Online Healthcare
+              </h1>
+              <h1 className="text-2xl sm:text-lg md:text-5xl  text-white">
+                that Brings Doctors Advice
+              </h1>
+              <h1 className="text-2xl sm:text-lg md:text-5xl   text-white">
+                at Your Fingertips
+              </h1>
+            </span>
+
+            <p className="text-sm mt-4 md:mt-7 md:text- lg:text-lg   text-white">
+              Get professional medical advice, easy prescriptions, and fast
+              referrals—24/7
+            </p>
+
+            <div className=" inset-0 z-10 mt-5 w-1/2 ">
+              <button className="px-2 py-2 bg-white rounded-full  w-fit md:w-1/2 lg:w-1/4 font-medium cursor-pointer text-gray-950 hover:bg-blue-500 hover:text-white transition">
+                Start Now
+              </button>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+
+        {/* Floating Boxes Section */}
+        <div
+          className="relative w-full flex flex-col justify-center transition-transform duration-300"
+          style={{
+            marginTop: "80px",
+            transform: `translateY(-${moveUp}px)`, // scroll animation
+          }}
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          <div className="flex flex-col  lg:flex-row  space-x-10 container lg:space-y-0 space-y-5  w-full  md:sticky lg:top-[10vh] top-[30vh] z-20 md:px-40 px-10 mx-auto">
+            <div className=" w-full h-full  lg:w-fit  container  lg:h-fit  bg-white rounded-xl shadow-lg z-20 translate-px">
+              <div className="flex flex-col md:items-center items-start px-4 md:mt-10 md:my-0 my-5 space-y-4   md:justify-center justify-start">
+                <FaUserDoctor size={60} className="text-blue-500" />
+                <h1 className="text-xl text-gray-800 font-semibold md:text-center">
+                  Free Consultation
+                </h1>
+                <p className="md:text-center text-start text-gray-500">
+                  Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                  Dolorem soluta aliquam facere!
+                </p>
+              </div>
+            </div>
+            <div className=" w-full h-full container  lg:w-fit lg:h-fit  bg-white rounded-xl shadow-lg z-20 translate-px">
+              <div className="flex flex-col md:items-center px-4 md:mt-10 mt-5 my-5 md:my-0 space-y-4   md:justify-center justify-start">
+                <Ambulance size={60} className="text-blue-500" />
+                <h1 className="text-xl text-gray-800 font-semibold md:text-center text-start">
+                  Fast Service
+                </h1>
+                <p className="md:text-center text-start text-gray-500">
+                  Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                  Dolorem soluta aliquam facere!
+                </p>
+              </div>
+            </div>
+            <div className="w-full  h-full lg:w-fit   container lg:h-fit bg-white rounded-xl shadow-lg z-20 translate-px">
+              <div className="flex flex-col items-start justify-start md:items-center px-4 md:mt-10 md:my-0 my-5 space-y-4   md:justify-center">
+                <FaKitMedical size={60} className="text-blue-500" />
+                <h1 className="text-xl text-gray-800 font-semibold text-center">
+                  Fast Service
+                </h1>
+                <p className="md:text-center text-start text-gray-500">
+                  Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                  Dolorem soluta aliquam facere!
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="items w-full h-full   lg:-mt-20 lg:-mb-23 flex flex-row lg:h-[150px] bg-gray-100 "></div>
+        </div>
+      </section>
+      <About />
+      <Services />
+      <Team />
+      <Blog />
+      <Appointment />
+      <Footer />
+    </>
   );
 }
